@@ -1,11 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
 
-/*
- * this function takes the buffer of the binary file
- * and parses it.
- */
-static void disassemble(uint8_t* buffer, long pc) {
+void disassemble(uint8_t* buffer, long pc) {
 
     uint8_t  opcode = buffer[pc];
     bool     found  = 0;

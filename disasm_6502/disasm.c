@@ -34,10 +34,10 @@ uint8_t* parse_file(const char* file_name) {
     // {
     //     printf("%02X\n", buffer[i]);
     // }
-    run(buffer, file_size);
-    free(buffer);
 }
 
-void run(uint8_t* buffer, long file_size) {
-    // foobar
+void run(const* char file_name) {
+    uint8_t* buffer = parse_file(file_name);
+
+    free(buffer);
 }

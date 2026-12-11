@@ -241,4 +241,7 @@ typedef enum {
     ACCUM      /* Accumulator */
 } addressing_mode_e;
 
+/* disassembles single cpu instruction */
+void disassemble(uint8_t* buffer, long pc);
+
 #endif // _INSTRUCTIONS_H__
