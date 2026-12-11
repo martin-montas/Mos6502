@@ -41,7 +41,7 @@ void run(const char* file_name, uint16_t pc) {
     // }
 
     while (pc < bytes_read) {
-        disassemble(buffer, pc);
+        pc = disassemble(buffer, pc);
         pc += 1;
     }
 

@@ -40,6 +40,6 @@ typedef struct opcode_s {
 extern opcode_t g_opcode_table[NUMBER_OPCODES];
 
 /* disassembles single cpu instruction */
-void disassemble(uint8_t* buffer, uint16_t pc);
+uint16_t disassemble(uint8_t* buffer, uint16_t pc);
 
 #endif // _INSTRUCTIONS_H__
