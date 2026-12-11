@@ -217,15 +217,17 @@ void disassemble(uint8_t* buffer, uint16_t pc) {
     bool     found  = 0;
     int      opcode_indx;
     int      entry;
-    opcode_t curr_op;
+    uint8_t  val8;
+    uint16_t val16;
+    opcode_t c_opcode;
 
     /* loops all instructions type and finds the current one */
     for (opcode_indx = 0; opcode_indx < NUMBER_OPCODES; opcode_indx++) {
 
         if (g_opcode_table[opcode_indx].number == opcode) {
-            found   = 1;
-            entry   = opcode_indx;
-            curr_op = g_opcode_table[opcode_indx];
+            found    = 1;
+            entry    = opcode_indx;
+            c_opcode = g_opcode_table[opcode_indx];
         }
     }
 
@@ -235,13 +237,30 @@ void disassemble(uint8_t* buffer, uint16_t pc) {
         exit(1);
     }
 
-    /* gets proper addressing */
-    switch (curr_op.addressing) {
+    /* gets addressing mode per instruction */
+    switch (c_opcode.addressing) {
     case IMMED:
+        pc += 1;
+        val8 = buffer[pc];
+        printf(" %04X   %02X %02X    %s   #$%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
+               val8);
         break;
     case ABSOL:
+
+        pc += 1;
+        uint8_t msb = buffer[pc];
+        pc += 1;
+        uint8_t lsb = buffer[pc];
+        val16       = (lsb << 8) | msb;
+
+        printf(" %04X   %02X %02X    %s   #$%02X\n", pc, c_opcode.number, val16, c_opcode.mnemonic,
+               val16);
         break;
     case ZEROP:
+        pc += 1;
+        val8 = buffer[pc];
+        printf(" %04X   %02X %02X    %s    $%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
+               val8);
         break;
     case IMPLI:
         break;
@@ -262,6 +281,9 @@ void disassemble(uint8_t* buffer, uint16_t pc) {
     case RELAT:
         break;
     case ACCUM:
+
+        printf(" %04X   %02X         %s    A\n", pc, c_opcode.number, c_opcode.mnemonic);
+
         break;
     }
 }

@@ -5,10 +5,16 @@
 #include "disasm.h"
 
 int main(int argc, char* argv[]) {
+    printf("NES disassembler\n"
+           "Copyright (C) 2026,2027 martin-montas\n"
+           "\n"
+           "Usage: disasm6502 [<filename>] [<byte_to_read_from>]\n"
+           "These arguments are required.\n");
 
+    printf("\n");
+    printf(" ============================================= \n");
     if (argc < 3) {
-        printf(
-            "This program requires a binary file as argument and the starting memory address.\n");
+        printf("Requires at least to argument to run.\n");
         return 1;
     }
 

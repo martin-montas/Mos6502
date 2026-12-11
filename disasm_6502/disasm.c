@@ -36,10 +36,14 @@ void run(const char* file_name, uint16_t pc) {
     fclose(file);
 
     // DEBUG:
-    for (size_t i = 0; i < bytes_read; i++) {
-        printf("%02X\n", buffer[i]);
+    //     for (size_t i = 0; i < bytes_read; i++) {
+    //     printf("%02X\n", buffer[i]);
+    // }
+
+    while (pc < bytes_read) {
+        disassemble(buffer, pc);
+        pc += 1;
     }
 
-    disassemble(buffer, pc);
     free(buffer);
 }

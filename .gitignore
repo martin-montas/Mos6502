@@ -55,5 +55,4 @@ dkms.conf
 *.dwo
 
 ## binary
-mos_disass
-mos_disass
+disasm6502
