@@ -7,6 +7,6 @@
 // the core of the _6502_DISASM_H__ header.
 // takes a file name as argument
 //
-void run(const char* file_name, uint16_t pc);
+void run(const char* file_name);
 
 #endif // !_6502_DISASM_H__

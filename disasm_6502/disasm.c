@@ -3,7 +3,7 @@
 #include "./disasm.h"
 #include "./instructions.h"
 
-void run(const char* file_name, uint16_t pc) {
+void run(const char* file_name) {
     FILE* file = fopen(file_name, "rb");
 
     if (file == NULL) {
@@ -35,11 +35,7 @@ void run(const char* file_name, uint16_t pc) {
     }
     fclose(file);
 
-    // DEBUG:
-    //     for (size_t i = 0; i < bytes_read; i++) {
-    //     printf("%02X\n", buffer[i]);
-    // }
-
+    uint16_t pc = 0;
     while (pc < bytes_read) {
         pc = disassemble(buffer, pc);
         pc += 1;

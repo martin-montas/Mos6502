@@ -212,7 +212,6 @@ opcode_t g_opcode_table[NUMBER_OPCODES] = {
 };
 
 uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
-
     uint8_t  opcode = buffer[pc];
     bool     found  = 0;
     int      opcode_indx;
