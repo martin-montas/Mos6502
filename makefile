@@ -4,9 +4,9 @@ CXX := gcc
 CXXFLAGS := 
 LDFLAGS := 
 
-COMMON_OBJS := main.o parser.o disassembler.o instructions.o \
+COMMON_OBJS := main.o disasm.o instructions.o \
 
-disasm_mos: $(COMMON_OBJS)
+mos_disass: $(COMMON_OBJS)
 	$(CXX) $^ -g -o $@ $(LDFLAGS)
 
 # =====================================================
@@ -15,10 +15,7 @@ disasm_mos: $(COMMON_OBJS)
 main.o: $(SRC_DIR)main.c
 	$(CXX) -c $< $(CXXFLAGS)
 
-parser.o: $(SRC_DIR)parser.c $(SRC_DIR)parser.h
-	$(CXX) -c $< $(CXXFLAGS)
- 
-disassembler.o: $(SRC_DIR)disasm.c $(SRC_DIR)disasm.h
+disasm.o: $(SRC_DIR)disasm.c $(SRC_DIR)disasm.h
 	$(CXX) -c $< $(CXXFLAGS)
  
 instructions.o: $(SRC_DIR)instructions.c $(SRC_DIR)instructions.h
@@ -29,7 +26,7 @@ instructions.o: $(SRC_DIR)instructions.c $(SRC_DIR)instructions.h
 # =====================================================
 
 clean:
-	rm -f *.o disasm_mos
+	rm -f *.o mos_disass
 
 format:
 	find . \( -name "*.cpp" -o -name "*.hpp" \) | \

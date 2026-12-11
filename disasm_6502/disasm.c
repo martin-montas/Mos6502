@@ -1,9 +1,14 @@
-uint8_t* parse_file(const char* file_name) {
+#include <stdint.h>
+#include <stdlib.h>
+#include "./disasm.h"
+#include "./instructions.h"
+
+void run(const char* file_name, uint16_t pc) {
     FILE* file = fopen(file_name, "rb");
 
     if (file == NULL) {
         perror("fopen");
-        return 1;
+        return;
     }
 
     fseek(file, 0, SEEK_END);
@@ -13,31 +18,28 @@ uint8_t* parse_file(const char* file_name) {
     if (file_size < 0) {
         perror("ftell");
         fclose(file);
-        return 1;
+        return;
     }
     uint8_t* buffer = malloc((size_t)file_size);
     if (buffer == NULL && file_size > 0) {
         perror("malloc");
         fclose(file);
-        return 1;
+        return;
     }
     size_t bytes_read = fread(buffer, 1, (size_t)file_size, file);
     if (bytes_read != (size_t)file_size) {
         fprintf(stderr, "Error reading file\n");
         free(buffer);
         fclose(file);
-        return 1;
+        return;
     }
     fclose(file);
 
-    // for (size_t i = 0; i < bytes_read; i++)
-    // {
-    //     printf("%02X\n", buffer[i]);
-    // }
-}
+    // DEBUG:
+    for (size_t i = 0; i < bytes_read; i++) {
+        printf("%02X\n", buffer[i]);
+    }
 
-void run(const* char file_name) {
-    uint8_t* buffer = parse_file(file_name);
-
+    disassemble(buffer, pc);
     free(buffer);
 }
