@@ -242,7 +242,7 @@ void disassemble(uint8_t* buffer, uint16_t pc) {
     case IMMED:
         pc += 1;
         val8 = buffer[pc];
-        printf(" %04X   %02X %02X    %s   #$%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
+        printf(" %04X:   %02X %02X    %s   #$%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
                val8);
         break;
     case ABSOL:
@@ -253,13 +253,13 @@ void disassemble(uint8_t* buffer, uint16_t pc) {
         uint8_t lsb = buffer[pc];
         val16       = (lsb << 8) | msb;
 
-        printf(" %04X   %02X %02X    %s   #$%02X\n", pc, c_opcode.number, val16, c_opcode.mnemonic,
+        printf(" %04X:   %02X %02X    %s   #$%02X\n", pc, c_opcode.number, val16, c_opcode.mnemonic,
                val16);
         break;
     case ZEROP:
         pc += 1;
         val8 = buffer[pc];
-        printf(" %04X   %02X %02X    %s    $%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
+        printf(" %04X:   %02X %02X    %s    $%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
                val8);
         break;
     case IMPLI:
@@ -282,7 +282,7 @@ void disassemble(uint8_t* buffer, uint16_t pc) {
         break;
     case ACCUM:
 
-        printf(" %04X   %02X         %s    A\n", pc, c_opcode.number, c_opcode.mnemonic);
+        printf(" %04X:   %02X         %s    A\n", pc, c_opcode.number, c_opcode.mnemonic);
 
         break;
     }
