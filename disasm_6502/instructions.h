@@ -38,6 +38,7 @@ typedef struct opcode_s {
     addressing_mode_e addressing;        /* Addressing mode */
     unsigned int      cycles;            /* Number of cycles */
     unsigned int      cycles_exceptions; /* Mask of cycle-counting exceptions */
+    int               ins_byte;
 } opcode_t;
 
 /* Opcode table */

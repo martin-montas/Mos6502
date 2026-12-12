@@ -31,24 +31,16 @@ opcode_t g_opcode_table[NUMBER_OPCODES] = {
     {0x1E, "ASL", ABSIX, 7, 0},
 
     {0x90, "BCC", RELAT, 2, CYCLES_CROSS_PAGE_ADDS_ONE | CYCLES_BRANCH_TAKEN_ADDS_ONE}, /* BCC */
-
     {0xB0, "BCS", RELAT, 2, CYCLES_CROSS_PAGE_ADDS_ONE | CYCLES_BRANCH_TAKEN_ADDS_ONE}, /* BCS */
-
     {0xF0, "BEQ", RELAT, 2, CYCLES_CROSS_PAGE_ADDS_ONE | CYCLES_BRANCH_TAKEN_ADDS_ONE}, /* BEQ */
-
-    {0x24, "BIT", ZEROP, 3, 0}, /* BIT */
+    {0x24, "BIT", ZEROP, 3, 0},                                                         /* BIT */
     {0x2C, "BIT", ABSOL, 4, 0},
 
     {0x30, "BMI", RELAT, 2, CYCLES_CROSS_PAGE_ADDS_ONE | CYCLES_BRANCH_TAKEN_ADDS_ONE}, /* BMI */
-
     {0xD0, "BNE", RELAT, 2, CYCLES_CROSS_PAGE_ADDS_ONE | CYCLES_BRANCH_TAKEN_ADDS_ONE}, /* BNE */
-
     {0x10, "BPL", RELAT, 2, CYCLES_CROSS_PAGE_ADDS_ONE | CYCLES_BRANCH_TAKEN_ADDS_ONE}, /* BPL */
-
-    {0x00, "BRK", IMPLI, 7, 0}, /* BRK */
-
+    {0x00, "BRK", IMPLI, 7, 0},                                                         /* BRK */
     {0x50, "BVC", RELAT, 2, CYCLES_CROSS_PAGE_ADDS_ONE | CYCLES_BRANCH_TAKEN_ADDS_ONE}, /* BVC */
-
     {0x70, "BVS", RELAT, 2, CYCLES_CROSS_PAGE_ADDS_ONE | CYCLES_BRANCH_TAKEN_ADDS_ONE}, /* BVS */
 
     {0x18, "CLC", IMPLI, 2, 0}, /* CLC */
@@ -216,7 +208,7 @@ opcode_t g_opcode_table[NUMBER_OPCODES] = {
 
 uint16_t calculate_branch(uint16_t pc, uint8_t offset) {
     int8_t relative = (int8_t)offset;
-    return pc + 2 + relative;
+    return pc + 1 + relative;
 }
 Array a;
 void  disassemble_init() {
@@ -224,6 +216,31 @@ void  disassemble_init() {
 }
 void disassemble_exit() {
     freeArray(&a);
+}
+
+static uint8_t instruction_size(addressing_mode_e mode) {
+    switch (mode) {
+    case IMPLI:
+    case ACCUM:
+        return 1;
+
+    case IMMED:
+    case ZEROP:
+    case ZEPIX:
+    case ZEPIY:
+    case INDIN:
+    case ININD:
+    case RELAT:
+        return 2;
+
+    case ABSOL:
+    case ABSIX:
+    case ABSIY:
+    case INDIA:
+        return 3;
+    }
+
+    return 0;
 }
 
 uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
@@ -248,6 +265,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         }
     }
 
+    uint16_t instruction_pc = pc;
     /* terminates early if nothing is found */
     if (!found) {
         printf("A certain byte: couldn't be found. Terminating early!\n");
@@ -257,14 +275,13 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
     /* never shows 0x00 opcode */
     if (c_opcode.number == 0x00) {
         printf("\n");
-        return pc;
     }
     size_t label_indx;
     for (label_indx = 0; label_indx < a.used; label_indx++) {
         // printf("pc: %d, array_val: %d\n", pc, a.array[label_indx]);
         if (a.array[label_indx] == pc) {
             printf("\n");
-            printf(" label_%04X:\n", (pc + 1));
+            printf(" label_%04X:\n", pc);
         }
     }
 
@@ -280,22 +297,22 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
 
         /* abs value */
     case ABSOL:
-        if (c_opcode.number == 0x4C || c_opcode.number == 0x46 || c_opcode.number == 0x20) {
+        if (c_opcode.number == 0x4C || c_opcode.number == 0x20) {
             pc += 1;
             uint8_t lsb = buffer[pc];
             pc += 1;
-            uint8_t msb   = buffer[pc];
-            val16         = (lsb << 8) | msb;
-            uint16_t dest = calculate_branch(pc, val16);
-            insertArray(&a, dest - 1);
-            printf(" %04X:   %02X %04X    %s    label_%04X,\n", pc, c_opcode.number, val16,
-                   c_opcode.mnemonic, dest);
+            uint8_t msb = buffer[pc];
+            val16       = (msb << 8) | lsb;
+            // uint16_t dest = calculate_branch(pc, val16);
+            insertArray(&a, val16);
+            printf(" %04X:   %02X %04X    %s    label_%04X\n", pc, c_opcode.number, val16,
+                   c_opcode.mnemonic, val16);
         } else {
             pc += 1;
             uint8_t lsb = buffer[pc];
             pc += 1;
             uint8_t msb = buffer[pc];
-            val16       = (lsb << 8) | msb;
+            val16       = (msb << 8) | lsb;
             printf(" %04X:   %02X %04X    %s   $%04X\n", pc, c_opcode.number, val16,
                    c_opcode.mnemonic, val16);
         }
@@ -317,8 +334,8 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         pc += 1;
         lsb = buffer[pc];
         pc += 1;
-        msb            = buffer[pc];
-        uint16_t val16 = (lsb << 8) | msb;
+        msb   = buffer[pc];
+        val16 = (msb << 8) | lsb;
         printf(" %04X:   %02X %04X    %s   $%02X,X\n", pc, c_opcode.number, val16,
                c_opcode.mnemonic, val16);
         break;
@@ -328,7 +345,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         lsb = buffer[pc];
         pc += 1;
         msb   = buffer[pc];
-        val16 = (lsb << 8) | msb;
+        val16 = (msb << 8) | lsb;
         printf(" %04X:   %02X %04X    %s   $%02X,Y\n", pc, c_opcode.number, val16,
                c_opcode.mnemonic, val16);
         break;
@@ -350,15 +367,14 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         break;
     case ININD:
         break;
+
         /* relative jumps */
     case RELAT:
-        // FIXME: find a way to calculate offsets
         pc += 1;
-        val8          = buffer[pc];
-        uint16_t dest = calculate_branch(pc, val8);
-        insertArray(&a, dest - 1);
+        val8 = buffer[pc];
 
-        // printf("------------- array val: %d\n", a.array[0]);
+        uint16_t dest = calculate_branch(pc, val8);
+        insertArray(&a, dest);
         printf(" %04X:   %02X %04X    %s    label_%04X,\n", pc, c_opcode.number, val8,
                c_opcode.mnemonic, dest);
         break;
@@ -367,5 +383,6 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         printf(" %04X:   %02X         %s    A\n", pc, c_opcode.number, c_opcode.mnemonic);
         break;
     }
-    return pc;
+
+    return instruction_pc + instruction_size(c_opcode.addressing);
 }
