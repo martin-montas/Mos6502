@@ -4,7 +4,7 @@ CXX := gcc
 CXXFLAGS := 
 LDFLAGS := 
 
-COMMON_OBJS := main.o disasm.o instructions.o \
+COMMON_OBJS := main.o disasm.o instructions.o vector.o \
 
 disasm6502: $(COMMON_OBJS)
 	$(CXX) $^ -g -o $@ $(LDFLAGS)
@@ -19,6 +19,9 @@ disasm.o: $(SRC_DIR)disasm.c $(SRC_DIR)disasm.h
 	$(CXX) -c $< $(CXXFLAGS)
  
 instructions.o: $(SRC_DIR)instructions.c $(SRC_DIR)instructions.h
+	$(CXX) -c $< $(CXXFLAGS)
+
+vector.o: $(SRC_DIR)vector.c $(SRC_DIR)vector.h
 	$(CXX) -c $< $(CXXFLAGS)
 
 # =====================================================

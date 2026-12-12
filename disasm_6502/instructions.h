@@ -3,9 +3,13 @@
 
 #include <stdio.h>
 #include <stdint.h>
+#include "vector.h"
 
 /* Amount of opocde on the processor */
 #define NUMBER_OPCODES 151
+
+/* holds array that has labels */
+extern Array a;
 
 /* Exceptions for cycle counting */
 #define CYCLES_CROSS_PAGE_ADDS_ONE   (1 << 0)
@@ -39,7 +43,13 @@ typedef struct opcode_s {
 /* Opcode table */
 extern opcode_t g_opcode_table[NUMBER_OPCODES];
 
+/* calculate branch address */
+uint16_t calculate_branch(uint16_t pc, uint8_t offset);
+
 /* disassembles single cpu instruction */
 uint16_t disassemble(uint8_t* buffer, uint16_t pc);
+
+/* starts importants variables for disassemble class */
+void disassemble_init();
 
 #endif // _INSTRUCTIONS_H__

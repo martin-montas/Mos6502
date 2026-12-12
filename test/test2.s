@@ -1,23 +1,5 @@
 .segment "CODE"
 
-    ; Initialize registers
-    LDX #$04
-    LDY #$02
-    LDA #$10
-
-    ; Zero page
-    STA $20
-    STX $21
-    STY $22
-
-    ; Zero Page indexed
-    LDA $20,X
-    STA $30,Y
-
-    ; Absolute addressing
-    LDA $8000
-    STA $0400
-
     ; Absolute indexed
     LDA $0400,X
     STA $0400,Y
