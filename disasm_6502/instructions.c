@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include <stdlib.h>
 #include "instructions.h"
 
@@ -232,7 +233,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
 
     /* terminates early if nothing is found */
     if (!found) {
-        printf("byte: %s couldn't be found. Terminating early!\n");
+        printf("A certain byte: couldn't be found. Terminating early!\n");
         exit(1);
     }
 
