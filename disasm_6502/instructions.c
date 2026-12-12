@@ -236,22 +236,26 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         exit(1);
     }
 
+    if (c_opcode.number == 0x00) {
+        printf("\n");
+        return pc;
+    }
+
     /* gets addressing mode per instruction */
     switch (c_opcode.addressing) {
-    case IMMED:
+    case IMMED: /* immediate value */
         pc += 1;
         val8 = buffer[pc];
         printf(" %04X:   %02X %04X    %s   #$%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
                val8);
         break;
-    case ABSOL:
-
+    case ABSOL: /* abs value */
         pc += 1;
         uint8_t msb = buffer[pc];
         pc += 1;
         uint8_t lsb = buffer[pc];
         val16       = (lsb << 8) | msb;
-        printf(" %04X:   %02X %04X    %s   #$%02X\n", pc, c_opcode.number, val16, c_opcode.mnemonic,
+        printf(" %04X:   %02X %04X    %s   $%04X\n", pc, c_opcode.number, val16, c_opcode.mnemonic,
                val16);
         break;
     case ZEROP:
@@ -268,10 +272,23 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
     case ABSIX:
         break;
     case ABSIY:
+        pc += 1;
+        val8 = buffer[pc];
+        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
+               val8);
         break;
-    case ZEPIX:
+    case ZEPIX: /* zero page index x */
+        pc += 1;
+        val8 = buffer[pc];
+        printf(" %04X:   %02X %04X    %s   $%02X,X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
+               val8);
+
         break;
-    case ZEPIY:
+    case ZEPIY: /* zero page index y */
+        pc += 1;
+        val8 = buffer[pc];
+        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
+               val8);
         break;
     case INDIN:
         break;
@@ -279,7 +296,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         break;
     case RELAT:
         break;
-    case ACCUM:
+    case ACCUM: /* accum to the A register */
         printf(" %04X:   %02X         %s    A\n", pc, c_opcode.number, c_opcode.mnemonic);
         break;
     }
