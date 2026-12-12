@@ -259,7 +259,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         printf(" %04X:   %02X %04X    %s   $%04X\n", pc, c_opcode.number, val16, c_opcode.mnemonic,
                val16);
         break;
-    case ZEROP:
+    case ZEROP: /* zero page */
         pc += 1;
         val8 = buffer[pc];
         printf(" %04X:   %02X %04X    %s    $%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
@@ -270,13 +270,23 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         break;
     case INDIA:
         break;
-    case ABSIX:
+    case ABSIX: /* abs X */
+        pc += 1;
+        msb = buffer[pc];
+        pc += 1;
+        lsb            = buffer[pc];
+        uint16_t val16 = (lsb << 8) | msb;
+        printf(" %04X:   %02X %04X    %s   $%02X,X\n", pc, c_opcode.number, val16,
+               c_opcode.mnemonic, val16);
         break;
     case ABSIY:
         pc += 1;
-        val8 = buffer[pc];
-        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
-               val8);
+        msb = buffer[pc];
+        pc += 1;
+        lsb   = buffer[pc];
+        val16 = (lsb << 8) | msb;
+        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", pc, c_opcode.number, val16,
+               c_opcode.mnemonic, val16);
         break;
     case ZEPIX: /* zero page index x */
         pc += 1;

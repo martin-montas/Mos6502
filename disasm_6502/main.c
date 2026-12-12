@@ -16,7 +16,7 @@ int main(int argc, char* argv[]) {
     printf(" ============================================= \n");
     if (argc < 2) {
         printf("Requires at least to argument to run.\n");
-        return 1;
+        return EXIT_FAILURE;
     }
 
     /* runs disassembler */
