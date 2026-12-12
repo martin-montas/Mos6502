@@ -291,8 +291,8 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
     case IMMED:
         pc += 1;
         val8 = buffer[pc];
-        printf(" %04X:   %02X %04X    %s   #$%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
-               val8);
+        printf(" %04X:   %02X %04X    %s   #$%02X\n", instruction_pc, c_opcode.number, val8,
+               c_opcode.mnemonic, val8);
         break;
 
         /* abs value */
@@ -305,15 +305,15 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
             val16       = (msb << 8) | lsb;
             // uint16_t dest = calculate_branch(pc, val16);
             insertArray(&a, val16);
-            printf(" %04X:   %02X %04X    %s    label_%04X\n", pc, c_opcode.number, val16,
-                   c_opcode.mnemonic, val16);
+            printf(" %04X:   %02X %04X    %s    label_%04X\n", instruction_pc, c_opcode.number,
+                   val16, c_opcode.mnemonic, val16);
         } else {
             pc += 1;
             uint8_t lsb = buffer[pc];
             pc += 1;
             uint8_t msb = buffer[pc];
             val16       = (msb << 8) | lsb;
-            printf(" %04X:   %02X %04X    %s   $%04X\n", pc, c_opcode.number, val16,
+            printf(" %04X:   %02X %04X    %s   $%04X\n", instruction_pc, c_opcode.number, val16,
                    c_opcode.mnemonic, val16);
         }
         break;
@@ -321,11 +321,12 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
     case ZEROP:
         pc += 1;
         val8 = buffer[pc];
-        printf(" %04X:   %02X %04X    %s    $%02X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
-               val8);
+        printf(" %04X:   %02X %04X    %s    $%02X\n", instruction_pc, c_opcode.number, val8,
+               c_opcode.mnemonic, val8);
         break;
     case IMPLI:
-        printf(" %04X:   %02X         %s         \n", pc, c_opcode.number, c_opcode.mnemonic);
+        printf(" %04X:   %02X         %s         \n", instruction_pc, c_opcode.number,
+               c_opcode.mnemonic);
         break;
     case INDIA:
         break;
@@ -336,7 +337,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         pc += 1;
         msb   = buffer[pc];
         val16 = (msb << 8) | lsb;
-        printf(" %04X:   %02X %04X    %s   $%02X,X\n", pc, c_opcode.number, val16,
+        printf(" %04X:   %02X %04X    %s   $%02X,X\n", instruction_pc, c_opcode.number, val16,
                c_opcode.mnemonic, val16);
         break;
         /* abs Y */
@@ -346,22 +347,22 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         pc += 1;
         msb   = buffer[pc];
         val16 = (msb << 8) | lsb;
-        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", pc, c_opcode.number, val16,
+        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", instruction_pc, c_opcode.number, val16,
                c_opcode.mnemonic, val16);
         break;
         /* zero page index X */
     case ZEPIX:
         pc += 1;
         val8 = buffer[pc];
-        printf(" %04X:   %02X %04X    %s   $%02X,X\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
-               val8);
+        printf(" %04X:   %02X %04X    %s   $%02X,X\n", instruction_pc, c_opcode.number, val8,
+               c_opcode.mnemonic, val8);
         break;
         /* zero page index Y */
     case ZEPIY:
         pc += 1;
         val8 = buffer[pc];
-        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", pc, c_opcode.number, val8, c_opcode.mnemonic,
-               val8);
+        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", instruction_pc, c_opcode.number, val8,
+               c_opcode.mnemonic, val8);
         break;
     case INDIN:
         break;
@@ -375,12 +376,13 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
 
         uint16_t dest = calculate_branch(pc, val8);
         insertArray(&a, dest);
-        printf(" %04X:   %02X %04X    %s    label_%04X,\n", pc, c_opcode.number, val8,
+        printf(" %04X:   %02X %04X    %s    label_%04X,\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, dest);
         break;
         /* accum to the A register */
     case ACCUM:
-        printf(" %04X:   %02X         %s    A\n", pc, c_opcode.number, c_opcode.mnemonic);
+        printf(" %04X:   %02X         %s    A\n", instruction_pc, c_opcode.number,
+               c_opcode.mnemonic);
         break;
     }
 
