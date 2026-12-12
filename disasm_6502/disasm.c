@@ -1,7 +1,7 @@
 #include <stdint.h>
 #include <stdlib.h>
-#include "./disasm.h"
-#include "./instructions.h"
+#include "disasm.h"
+#include "instructions.h"
 
 void run(const char* file_name) {
     FILE* file = fopen(file_name, "rb");
@@ -41,5 +41,6 @@ void run(const char* file_name) {
         pc += 1;
     }
 
+    disassemble_exit();
     free(buffer);
 }

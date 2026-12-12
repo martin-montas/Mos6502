@@ -16,7 +16,7 @@ typedef struct {
     size_t size;
 } Array;
 
-void initArray(Array* a, size_t initialSize);
+void initArray(Array* a);
 void insertArray(Array* a, int element);
 void freeArray(Array* a);
 

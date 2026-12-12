@@ -220,7 +220,10 @@ uint16_t calculate_branch(uint16_t pc, uint8_t offset) {
 }
 Array a;
 void  disassemble_init() {
-    initArray(&a, 5);
+    initArray(&a);
+}
+void disassemble_exit() {
+    freeArray(&a);
 }
 
 uint16_t disassemble(uint8_t* buffer, uint16_t pc) {

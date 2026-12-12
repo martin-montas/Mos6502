@@ -52,4 +52,5 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc);
 /* starts importants variables for disassemble class */
 void disassemble_init();
 
+void disassemble_exit();
 #endif // _INSTRUCTIONS_H__
