@@ -13,7 +13,7 @@ int main(int argc, char* argv[]) {
            "These arguments are required.\n");
 
     printf("\n");
-    printf(" ============================================= \n");
+    printf("============================================== \n");
     if (argc < 2) {
         printf("Requires at least to argument to run.\n");
         return EXIT_FAILURE;

@@ -298,21 +298,24 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         /* abs value */
     case ABSOL:
         if (c_opcode.number == 0x4C || c_opcode.number == 0x20) {
-            pc += 1;
-            uint8_t lsb = buffer[pc];
-            pc += 1;
-            uint8_t msb = buffer[pc];
-            val16       = (msb << 8) | lsb;
-            // uint16_t dest = calculate_branch(pc, val16);
+            uint8_t lsb = buffer[pc + 1];
+            uint8_t msb = buffer[pc + 2];
+
+            printf("DEBUG: pc=%04X opcode=%02X lsb=%02X msb=%02X\n", pc, c_opcode.number,
+                   buffer[pc + 1], buffer[pc + 2]);
+
+            val16 = ((uint16_t)msb << 8) | lsb;
+
             insertArray(&a, val16);
+
             printf(" %04X:   %02X %04X    %s    label_%04X\n", instruction_pc, c_opcode.number,
                    val16, c_opcode.mnemonic, val16);
         } else {
-            pc += 1;
-            uint8_t lsb = buffer[pc];
-            pc += 1;
-            uint8_t msb = buffer[pc];
-            val16       = (msb << 8) | lsb;
+            uint8_t lsb = buffer[pc + 1];
+            uint8_t msb = buffer[pc + 2];
+
+            val16 = ((uint16_t)msb << 8) | lsb;
+
             printf(" %04X:   %02X %04X    %s   $%04X\n", instruction_pc, c_opcode.number, val16,
                    c_opcode.mnemonic, val16);
         }

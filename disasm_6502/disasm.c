@@ -36,6 +36,7 @@ void run(const char* file_name) {
     fclose(file);
 
     uint16_t pc = 0;
+
     while (pc < bytes_read) {
         pc = disassemble(buffer, pc);
     }
