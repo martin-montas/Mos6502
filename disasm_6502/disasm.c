@@ -3,6 +3,10 @@
 #include "disasm.h"
 #include "instructions.h"
 
+// void confirm_nes(uint8_t* buffer, ) {
+//
+// }
+
 void run(const char* file_name) {
     FILE* file = fopen(file_name, "rb");
 

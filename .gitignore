@@ -54,5 +54,5 @@ dkms.conf
 # debug information files
 *.dwo
 
-## binary
-disasm6502
+# binary
+dis65

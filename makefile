@@ -6,7 +6,7 @@ LDFLAGS :=
 
 COMMON_OBJS := main.o disasm.o instructions.o vector.o \
 
-disasm6502: $(COMMON_OBJS)
+dis65: $(COMMON_OBJS)
 	$(CXX) $^ -g -o $@ $(LDFLAGS)
 
 # =====================================================
@@ -29,7 +29,7 @@ vector.o: $(SRC_DIR)vector.c $(SRC_DIR)vector.h
 # =====================================================
 
 clean:
-	rm -f *.o disasm6502
+	rm -f *.o dis65
 
 format:
 	find . \( -name "*.cpp" -o -name "*.hpp" \) | \

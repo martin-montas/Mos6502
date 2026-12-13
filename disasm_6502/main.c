@@ -9,7 +9,7 @@ int main(int argc, char* argv[]) {
     printf("NES disassembler\n"
            "Copyright (C) 2026,2027 martin-montas\n"
            "\n"
-           "Usage: disasm6502 [<filename>]\n"
+           "Usage: dis65 [<filename>]\n"
            "These arguments are required.\n");
 
     printf("\n");
