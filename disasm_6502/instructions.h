@@ -48,7 +48,9 @@ extern opcode_t g_opcode_table[NUMBER_OPCODES];
 uint16_t calculate_branch(uint16_t pc, uint8_t offset);
 
 /* disassembles single cpu instruction */
-uint16_t disassemble(uint8_t* buffer, uint16_t pc);
+void handle_NES(uint8_t* buff, long len);
+
+uint16_t dis_start(uint8_t* buff, uint16_t pc);
 
 /* starts importants variables for disassemble class */
 void disassemble_init();

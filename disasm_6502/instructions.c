@@ -218,6 +218,20 @@ void disassemble_exit() {
     freeArray(&a);
 }
 
+void handleNES(uint8_t* buff, long len) {
+    size_t   PRG = buff[4] * 16384;
+    size_t   CHR = buff[5] * 8192;
+    uint16_t pc  = 0;
+
+    unsigned rom16count = Buf[4];
+    unsigned vrom8count = Buf[5];
+    unsigned ctrlbyte   = Buf[6];
+
+    while (pc < len) {
+        pc = dis_start(buff, pc);
+    }
+}
+
 static uint8_t instruction_size(addressing_mode_e mode) {
     switch (mode) {
     case IMPLI:
@@ -243,8 +257,8 @@ static uint8_t instruction_size(addressing_mode_e mode) {
     return 0;
 }
 
-uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
-    uint8_t  opcode = buffer[pc];
+uint16_t dis_start(uint8_t* buff, uint16_t pc) {
+    uint8_t  opcode = buff[pc];
     bool     found  = 0;
     int      opcode_indx;
     int      entry;
@@ -290,7 +304,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         /* immediate value */
     case IMMED:
         pc += 1;
-        val8 = buffer[pc];
+        val8 = buff[pc];
         printf(" %04X:   %02X %04X    %s   #$%02X\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
@@ -298,11 +312,11 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         /* abs value */
     case ABSOL:
         if (c_opcode.number == 0x4C || c_opcode.number == 0x20) {
-            uint8_t lsb = buffer[pc + 1];
-            uint8_t msb = buffer[pc + 2];
+            uint8_t lsb = buff[pc + 1];
+            uint8_t msb = buff[pc + 2];
 
             printf("DEBUG: pc=%04X opcode=%02X lsb=%02X msb=%02X\n", pc, c_opcode.number,
-                   buffer[pc + 1], buffer[pc + 2]);
+                   buff[pc + 1], buff[pc + 2]);
 
             val16 = ((uint16_t)msb << 8) | lsb;
 
@@ -311,8 +325,8 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
             printf(" %04X:   %02X %04X    %s    label_%04X\n", instruction_pc, c_opcode.number,
                    val16, c_opcode.mnemonic, val16);
         } else {
-            uint8_t lsb = buffer[pc + 1];
-            uint8_t msb = buffer[pc + 2];
+            uint8_t lsb = buff[pc + 1];
+            uint8_t msb = buff[pc + 2];
 
             val16 = ((uint16_t)msb << 8) | lsb;
 
@@ -323,7 +337,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         /* zero page */
     case ZEROP:
         pc += 1;
-        val8 = buffer[pc];
+        val8 = buff[pc];
         printf(" %04X:   %02X %04X    %s    $%02X\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
@@ -336,9 +350,9 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         /* abs X */
     case ABSIX:
         pc += 1;
-        lsb = buffer[pc];
+        lsb = buff[pc];
         pc += 1;
-        msb   = buffer[pc];
+        msb   = buff[pc];
         val16 = (msb << 8) | lsb;
         printf(" %04X:   %02X %04X    %s   $%02X,X\n", instruction_pc, c_opcode.number, val16,
                c_opcode.mnemonic, val16);
@@ -346,9 +360,9 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         /* abs Y */
     case ABSIY:
         pc += 1;
-        lsb = buffer[pc];
+        lsb = buff[pc];
         pc += 1;
-        msb   = buffer[pc];
+        msb   = buff[pc];
         val16 = (msb << 8) | lsb;
         printf(" %04X:   %02X %04X    %s   $%02X,Y\n", instruction_pc, c_opcode.number, val16,
                c_opcode.mnemonic, val16);
@@ -356,14 +370,14 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         /* zero page index X */
     case ZEPIX:
         pc += 1;
-        val8 = buffer[pc];
+        val8 = buff[pc];
         printf(" %04X:   %02X %04X    %s   $%02X,X\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
         /* zero page index Y */
     case ZEPIY:
         pc += 1;
-        val8 = buffer[pc];
+        val8 = buff[pc];
         printf(" %04X:   %02X %04X    %s   $%02X,Y\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
@@ -375,7 +389,7 @@ uint16_t disassemble(uint8_t* buffer, uint16_t pc) {
         /* relative jumps */
     case RELAT:
         pc += 1;
-        val8 = buffer[pc];
+        val8 = buff[pc];
 
         uint16_t dest = calculate_branch(pc, val8);
         insertArray(&a, dest);
