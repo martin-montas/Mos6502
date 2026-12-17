@@ -219,13 +219,13 @@ void disassemble_exit() {
 }
 
 void handleNES(uint8_t* buff, long len) {
-    size_t   PRG = buff[4] * 16384;
-    size_t   CHR = buff[5] * 8192;
-    uint16_t pc  = 0;
-
-    unsigned rom16count = Buf[4];
-    unsigned vrom8count = Buf[5];
-    unsigned ctrlbyte   = Buf[6];
+    size_t   PRG          = buff[4] * 16384;
+    size_t   CHR          = buff[5] * 8192;
+    unsigned rom16count   = buff[4];
+    unsigned vrom8count   = buff[5];
+    unsigned ctrlbyte     = buff[6];
+    bool     skip_rom_512 = (ctrlbyte >> 2) & 1;
+    uint16_t pc           = 0;
 
     while (pc < len) {
         pc = dis_start(buff, pc);

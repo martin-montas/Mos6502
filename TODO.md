@@ -1,5 +1,7 @@
 # TODO
 
+---
+
 
 ## how to write a disassebler based on gemini 
 
@@ -11,7 +13,10 @@ To build a disassembler that reads a .nes file and outputs clean assembly code t
 
 • Validate the header: Read the first 16 bytes and confirm bytes 0–3 equal 4E 45 53 1A (NES\x1A).
 • Calculate section sizes: Read byte 4 for the number of 16 KB PRG banks (prg_size = header[4] * 16384) and byte 5 for the number of 8 KB CHR banks (chr_size = header[5] * 8192).
-• Check for a trainer: Check bit 2 of byte 6 (header[6] & 0x04); if set, skip an extra 512 bytes right after the 16-byte header before reading PRG.
+
+
+`Check for a trainer: Check bit 2 of byte 6 (header[6] & 0x04); if set, skip an extra 512 bytes right after the 16-byte header before reading PRG.
+
 • Extract raw slices: Slice prg_data from the file, and save the remaining chr_data directly to a separate file (such as chr.bin) so ca65 can re-include it later without trying to disassemble pixel tiles as code.
 
 2. Decode the 6502 Machine Code (PRG)
