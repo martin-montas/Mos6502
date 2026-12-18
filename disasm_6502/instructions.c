@@ -218,14 +218,36 @@ void disassemble_exit() {
     freeArray(&a);
 }
 
-void handleNES(uint8_t* buff, long len) {
-    size_t   PRG          = buff[4] * 16384;
-    size_t   CHR          = buff[5] * 8192;
-    unsigned rom16count   = buff[4];
-    unsigned vrom8count   = buff[5];
-    unsigned ctrlbyte     = buff[6];
-    bool     skip_rom_512 = (ctrlbyte >> 2) & 1;
+void handleNES(uint8_t* buff, long len, FILE* src_file) {
+    size_t prgROM = buff[4];
+    size_t chrROM = buff[5];
+
+    unsigned vrom8count = buff[5];
+    unsigned ctrlbyte   = buff[6];
+
+    /* gets size of file */
+    size_t prgROMtotal = prgROM * 16384;
+    size_t chrROMtotal = chrROM * 8192;
+    size_t totalROM    = 16 + prgROMtotal + chrROMtotal;
+
+    bool     skip_rom_512 = (ctrlbyte >> 4) & 1;
     uint16_t pc           = 0;
+    FILE*    chr_file;
+
+    /* write chr data for later use */
+    chr_file = fopen("chr.bin", "wb");
+    if (chr_file == NULL) {
+        printf("The file is not opened.");
+    }
+    unsigned char tmp_buff[totalROM];
+
+    fseek(src_file, 16 + prgROMtotal, SEEK_SET);
+    size_t bytes_read = fread(tmp_buff, 1, totalROM, src_file);
+
+    if (bytes_read > 0) {
+        fwrite(tmp_buff, 1, bytes_read, chr_file);
+    }
+    fclose(chr_file);
 
     while (pc < len) {
         pc = dis_start(buff, pc);

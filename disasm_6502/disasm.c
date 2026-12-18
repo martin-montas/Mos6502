@@ -6,7 +6,7 @@
 
 uint8_t* buff;
 void     run(const char* file_name) {
-    FILE* file = fopen(file_name, "rb");
+    FILE* file = fopen(file_name, "r+b");
     if (file == NULL) {
         perror("fopen");
         return;
@@ -37,6 +37,9 @@ void     run(const char* file_name) {
     /* Confims if its an nes file */
     if (strncmp(buff, "NES\1A", 4)) {
         handle_NES(buff, file_size);
+    } else {
+        printf("Couldn't process the argument. Not a NES file.\n");
+        exit(1);
     }
     disassemble_exit();
     free(buff);
