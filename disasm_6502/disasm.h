@@ -10,10 +10,13 @@
  */
 extern uint8_t* buff;
 
-/*
+/* @brief:
  * the core of the _6502_DISASM_H__ header.
  * takes a file name as argument
  */
 void run(const char* file_name);
+
+/* disassembles single cpu instruction */
+void handleNES(uint8_t* buff, long len, FILE* src_file);
 
 #endif // !_6502_DISASM_H__

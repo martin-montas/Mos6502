@@ -4,6 +4,40 @@
 #include "disasm.h"
 #include "instructions.h"
 
+void handleNES(uint8_t* buff, long len, FILE* src_file) {
+    size_t   prgROM     = buff[4];
+    size_t   chrROM     = buff[5];
+    unsigned vrom8count = buff[5];
+    unsigned ctrlbyte   = buff[6];
+
+    /* gets size of file */
+    size_t   prgROMtotal  = prgROM * 16384;
+    size_t   chrROMtotal  = chrROM * 8192;
+    size_t   totalROM     = 16 + prgROMtotal + chrROMtotal;
+    bool     skip_rom_512 = (ctrlbyte >> 4) & 1;
+    uint16_t pc           = 0;
+    FILE*    chr_file;
+
+    /* write chr data for later use */
+    chr_file = fopen("chr.bin", "wb");
+    if (chr_file == NULL) {
+        printf("The file is not opened.");
+    }
+    unsigned char tmp_buff[totalROM];
+
+    fseek(src_file, 16 + prgROMtotal, SEEK_SET);
+    size_t bytes_read = fread(tmp_buff, 1, totalROM, src_file);
+
+    if (bytes_read > 0) {
+        fwrite(tmp_buff, 1, bytes_read, chr_file);
+    }
+    fclose(chr_file);
+
+    while (pc < len) {
+        pc = dis_start(buff, pc);
+    }
+}
+
 uint8_t* buff;
 void     run(const char* file_name) {
     FILE* file = fopen(file_name, "r+b");
@@ -22,7 +56,6 @@ void     run(const char* file_name) {
     buff = malloc((size_t)file_size);
     if (buff == NULL && file_size > 0) {
         perror("malloc");
-        fclose(file);
         return;
     }
     size_t bytes_read = fread(buff, 1, (size_t)file_size, file);
@@ -32,11 +65,28 @@ void     run(const char* file_name) {
         fclose(file);
         return;
     }
-    fclose(file);
+
+    char c1 = buff[0];
+    char c2 = buff[1];
+    char c3 = buff[2];
+    char c4 = buff[3];
+    char c5 = buff[4];
+    char c6 = buff[5];
+
+    char* str;
+
+    str[0] = c1;
+    str[1] = c2;
+    str[2] = c3;
+    str[3] = c4;
+    str[4] = c5;
+    str[5] = c6;
+    str[6] = '\0';
 
     /* Confims if its an nes file */
-    if (strncmp(buff, "NES\1A", 4)) {
-        handle_NES(buff, file_size);
+    if (strncmp(str, "NES\1A", 6)) {
+        handleNES(buff, file_size, file);
+        fclose(file);
     } else {
         printf("Couldn't process the argument. Not a NES file.\n");
         exit(1);
