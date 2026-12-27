@@ -17,9 +17,9 @@ To build a disassembler that reads a .nes file and outputs clean assembly code t
 
 Check for a trainer: Check bit 2 of byte 6 (header[6] & 0x04); if set, skip an extra 512 bytes right after the 16-byte header before reading PRG.
 
-• `Extract raw slices: Slice prg_data from the file, and save the remaining chr_data directly to a separate file (such as chr.bin) so ca65 can re-include it later without trying to disassemble pixel tiles as code.`
+• Extract raw slices: Slice prg_data from the file, and save the remaining chr_data directly to a separate file (such as chr.bin) so ca65 can re-include it later without trying to disassemble pixel tiles as code.
 
-2. Decode the 6502 Machine Code (PRG)
+2. `Decode the 6502 Machine Code (PRG)`
 
 • Map CPU addresses: For a standard NROM (Mapper 0) game with 16 KB PRG, map file offset 0x0000 to CPU address $C000 (mirrored at $8000); for 32 KB PRG, map 0x0000 to $8000.
 • Read the interrupt vectors: Look at the final 6 bytes of prg_data (corresponding to $FFFA–$FFFF) as three 16-bit little-endian pointers:

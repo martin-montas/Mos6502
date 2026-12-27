@@ -10,7 +10,7 @@ void handleNES(uint8_t* buff, long len, FILE* src_file) {
     unsigned vrom8count = buff[5];
     unsigned ctrlbyte   = buff[6];
 
-    /* gets size of file */
+    /* Gets size of file */
     size_t   prgROMtotal  = prgROM * 16384;
     size_t   chrROMtotal  = chrROM * 8192;
     size_t   totalROM     = 16 + prgROMtotal + chrROMtotal;
@@ -18,23 +18,39 @@ void handleNES(uint8_t* buff, long len, FILE* src_file) {
     uint16_t pc           = 0;
     FILE*    chr_file;
 
-    /* write chr data for later use */
+    /* Write CHR data for later use */
     chr_file = fopen("chr.bin", "wb");
+
     if (chr_file == NULL) {
-        printf("The file is not opened.");
+        perror("Failed to open CHR file");
+        return 1;
     }
-    unsigned char tmp_buff[totalROM];
 
-    fseek(src_file, 16 + prgROMtotal, SEEK_SET);
-    size_t bytes_read = fread(tmp_buff, 1, totalROM, src_file);
+    if (fseek(src_file, 16 + prgROMtotal, SEEK_SET) != 0) {
+        perror("Failed to seek to CHR data");
+        fclose(chr_file);
+        return 1;
+    }
 
-    if (bytes_read > 0) {
-        fwrite(tmp_buff, 1, bytes_read, chr_file);
+    unsigned char tmp_buff[4096];
+    size_t        bytes_read;
+    size_t        total_written = 0;
+
+    while ((bytes_read = fread(tmp_buff, 1, sizeof(tmp_buff), src_file)) > 0) {
+        size_t bytes_written = fwrite(tmp_buff, 1, bytes_read, chr_file);
+        total_written += bytes_written;
+        if (bytes_written != bytes_read) {
+            perror("Failed to write CHR data");
+            break;
+        }
+    }
+    if (ferror(src_file)) {
+        perror("Failed to read CHR data");
     }
     fclose(chr_file);
 
     while (pc < len) {
-        pc = dis_start(buff, pc);
+        pc = dis_start(buff, pc, prgROMtotal);
     }
 }
 
@@ -83,8 +99,9 @@ void     run(const char* file_name) {
     str[5] = c6;
     str[6] = '\0';
 
-    /* Confims if its an nes file */
+    /* Confims if its a nes file */
     if (strncmp(str, "NES\1A", 6)) {
+        printf("its a nes file.");
         handleNES(buff, file_size, file);
         fclose(file);
     } else {

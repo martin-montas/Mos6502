@@ -279,7 +279,7 @@ static uint8_t instruction_size(addressing_mode_e mode) {
     return 0;
 }
 
-uint16_t dis_start(uint8_t* buff, uint16_t pc) {
+uint16_t dis_start(uint8_t* buff, uint16_t pc, size_t prgROMtotal) {
     uint8_t  opcode = buff[pc];
     bool     found  = 0;
     int      opcode_indx;
