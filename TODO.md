@@ -1,6 +1,7 @@
 # TODO
 
 ## do as soon as possbile
+read TODO2 to see unofficial instructions and add them to the code
 
 ```
 make the dis to support these unofficial opcodes 
