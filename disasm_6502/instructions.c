@@ -6,6 +6,158 @@
 #include "vector.h"
 
 opcode_t g_opcode_table[NUMBER_OPCODES] = {
+
+    /* Unofficial NOP */
+    {0x1A, "NOP", IMPLI, 2, 0},
+    {0x3A, "NOP", IMPLI, 2, 0},
+    {0x5A, "NOP", IMPLI, 2, 0},
+    {0x7A, "NOP", IMPLI, 2, 0},
+    {0xDA, "NOP", IMPLI, 2, 0},
+    {0xFA, "NOP", IMPLI, 2, 0},
+
+    {0x80, "NOP", IMMED, 2, 0},
+    {0x82, "NOP", IMMED, 2, 0},
+    {0x89, "NOP", IMMED, 2, 0},
+    {0xC2, "NOP", IMMED, 2, 0},
+    {0xE2, "NOP", IMMED, 2, 0},
+
+    {0x04, "NOP", ZEROP, 3, 0},
+    {0x44, "NOP", ZEROP, 3, 0},
+    {0x64, "NOP", ZEROP, 3, 0},
+
+    {0x14, "NOP", ZEPIX, 4, 0},
+    {0x34, "NOP", ZEPIX, 4, 0},
+    {0x54, "NOP", ZEPIX, 4, 0},
+    {0x74, "NOP", ZEPIX, 4, 0},
+    {0xD4, "NOP", ZEPIX, 4, 0},
+    {0xF4, "NOP", ZEPIX, 4, 0},
+
+    {0x0C, "NOP", ABSOL, 4, 0},
+
+    {0x1C, "NOP", ABSIX, 4, CYCLES_CROSS_PAGE_ADDS_ONE},
+    {0x3C, "NOP", ABSIX, 4, CYCLES_CROSS_PAGE_ADDS_ONE},
+    {0x5C, "NOP", ABSIX, 4, CYCLES_CROSS_PAGE_ADDS_ONE},
+    {0x7C, "NOP", ABSIX, 4, CYCLES_CROSS_PAGE_ADDS_ONE},
+    {0xDC, "NOP", ABSIX, 4, CYCLES_CROSS_PAGE_ADDS_ONE},
+    {0xFC, "NOP", ABSIX, 4, CYCLES_CROSS_PAGE_ADDS_ONE},
+    /* SLO */
+    {0x03, "SLO", INDIN, 8, 0},
+    {0x07, "SLO", ZEROP, 5, 0},
+    {0x0F, "SLO", ABSOL, 6, 0},
+    {0x13, "SLO", ININD, 8, 0},
+    {0x17, "SLO", ZEPIX, 6, 0},
+    {0x1B, "SLO", ABSIY, 7, 0},
+    {0x1F, "SLO", ABSIX, 7, 0},
+    /* RLA */
+    {0x23, "RLA", INDIN, 8, 0},
+    {0x27, "RLA", ZEROP, 5, 0},
+    {0x2F, "RLA", ABSOL, 6, 0},
+    {0x33, "RLA", ININD, 8, 0},
+    {0x37, "RLA", ZEPIX, 6, 0},
+    {0x3B, "RLA", ABSIY, 7, 0},
+    {0x3F, "RLA", ABSIX, 7, 0},
+    /* SRE */
+    {0x43, "SRE", INDIN, 8, 0},
+    {0x47, "SRE", ZEROP, 5, 0},
+    {0x4F, "SRE", ABSOL, 6, 0},
+    {0x53, "SRE", ININD, 8, 0},
+    {0x57, "SRE", ZEPIX, 6, 0},
+    {0x5B, "SRE", ABSIY, 7, 0},
+    {0x5F, "SRE", ABSIX, 7, 0},
+
+    /* RRA */
+    {0x63, "RRA", INDIN, 8, 0},
+    {0x67, "RRA", ZEROP, 5, 0},
+    {0x6F, "RRA", ABSOL, 6, 0},
+    {0x73, "RRA", ININD, 8, 0},
+    {0x77, "RRA", ZEPIX, 6, 0},
+    {0x7B, "RRA", ABSIY, 7, 0},
+    {0x7F, "RRA", ABSIX, 7, 0},
+
+    /* SAX */
+    {0x83, "SAX", INDIN, 6, 0},
+    {0x87, "SAX", ZEROP, 3, 0},
+    {0x8F, "SAX", ABSOL, 4, 0},
+    {0x97, "SAX", ZEPIY, 4, 0},
+
+    /* LAX */
+    {0xA3, "LAX", INDIN, 6, 0},
+    {0xA7, "LAX", ZEROP, 3, 0},
+    {0xAF, "LAX", ABSOL, 4, 0},
+    {0xB3, "LAX", ININD, 5, CYCLES_CROSS_PAGE_ADDS_ONE},
+    {0xB7, "LAX", ZEPIY, 4, 0},
+    {0xBF, "LAX", ABSIY, 4, CYCLES_CROSS_PAGE_ADDS_ONE},
+
+    /* DCP */
+    {0xC3, "DCP", INDIN, 8, 0},
+    {0xC7, "DCP", ZEROP, 5, 0},
+    {0xCF, "DCP", ABSOL, 6, 0},
+    {0xD3, "DCP", ININD, 8, 0},
+    {0xD7, "DCP", ZEPIX, 6, 0},
+    {0xDB, "DCP", ABSIY, 7, 0},
+    {0xDF, "DCP", ABSIX, 7, 0},
+
+    /* ISC */
+    {0xE3, "ISC", INDIN, 8, 0},
+    {0xE7, "ISC", ZEROP, 5, 0},
+    {0xEF, "ISC", ABSOL, 6, 0},
+    {0xF3, "ISC", ININD, 8, 0},
+    {0xF7, "ISC", ZEPIX, 6, 0},
+    {0xFB, "ISC", ABSIY, 7, 0},
+    {0xFF, "ISC", ABSIX, 7, 0},
+
+    /* ANC */
+    {0x0B, "ANC", IMMED, 2, 0},
+    {0x2B, "ANC", IMMED, 2, 0},
+
+    /* ALR */
+    {0x4B, "ALR", IMMED, 2, 0},
+
+    /* ARR */
+    {0x6B, "ARR", IMMED, 2, 0},
+
+    /* XAA - unstable */
+    {0x8B, "XAA", IMMED, 2, 0},
+
+    /* LAX immediate - unstable */
+    {0xAB, "LAX", IMMED, 2, 0},
+
+    /* AXS */
+    {0xCB, "AXS", IMMED, 2, 0},
+
+    /* SBC unofficial duplicate */
+    {0xEB, "SBC", IMMED, 2, 0},
+
+    /* AHX - unstable */
+    {0x93, "AHX", ININD, 6, 0},
+    {0x9F, "AHX", ABSIY, 5, 0},
+
+    /* TAS - unstable */
+    {0x9B, "TAS", ABSIY, 5, 0},
+
+    /* SHY - unstable */
+    {0x9C, "SHY", ABSIX, 5, 0},
+
+    /* SHX - unstable */
+    {0x9E, "SHX", ABSIY, 5, 0},
+
+    /* LAS - unstable */
+    {0xBB, "LAS", ABSIY, 4, CYCLES_CROSS_PAGE_ADDS_ONE},
+
+    /* KIL / JAM */
+    {0x02, "KIL", IMPLI, 2, 0},
+    {0x12, "KIL", IMPLI, 2, 0},
+    {0x22, "KIL", IMPLI, 2, 0},
+    {0x32, "KIL", IMPLI, 2, 0},
+    {0x42, "KIL", IMPLI, 2, 0},
+    {0x52, "KIL", IMPLI, 2, 0},
+    {0x62, "KIL", IMPLI, 2, 0},
+    {0x72, "KIL", IMPLI, 2, 0},
+    {0x92, "KIL", IMPLI, 2, 0},
+    {0xB2, "KIL", IMPLI, 2, 0},
+    {0xD2, "KIL", IMPLI, 2, 0},
+    {0xF2, "KIL", IMPLI, 2, 0},
+
     {0x69, "ADC", IMMED, 2, 0}, /* ADC */
     {0x65, "ADC", ZEROP, 3, 0},
     {0x75, "ADC", ZEPIX, 4, 0},
