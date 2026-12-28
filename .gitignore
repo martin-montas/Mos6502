@@ -56,3 +56,5 @@ dkms.conf
 
 # binary
 dis65
+# for saving pixel data from the binary
+D chr.bin  
