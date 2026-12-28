@@ -19,5 +19,5 @@ dis65 <binary_file>
 
 ## TODO
 - [X]  Parse binary file 
-- [ ]  Finish all instructions
+- [X]  Finish all instructions
 - [ ]  Add color
