@@ -427,15 +427,15 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
     }
 
     /* never shows 0x00 opcode */
-    if (c_opcode.number == 0x00) {
-        printf("\n");
-    }
+    // if (c_opcode.number == 0x00) {
+    //     printf("\n");
+    // }
     size_t label_indx;
     for (label_indx = 0; label_indx < a.used; label_indx++) {
         // printf("pc: %d, array_val: %d\n", pc, a.array[label_indx]);
         if (a.array[label_indx] == pc) {
             printf("\n");
-            printf(" label_%04X:\n", pc);
+            printf("label_%04X:\n", pc);
         }
     }
 
@@ -445,7 +445,7 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
     case IMMED:
         pc += 1;
         val8 = buff[pc];
-        printf(" %04X:   %02X %04X    %s   #$%02X\n", instruction_pc, c_opcode.number, val8,
+        printf("%04X:   %02X %04X    %s   #$%02X\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
 
@@ -455,14 +455,11 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
             uint8_t lsb = buff[pc + 1];
             uint8_t msb = buff[pc + 2];
 
-            printf("DEBUG: pc=%04X opcode=%02X lsb=%02X msb=%02X\n", pc, c_opcode.number,
-                   buff[pc + 1], buff[pc + 2]);
-
             val16 = ((uint16_t)msb << 8) | lsb;
 
             insertArray(&a, val16);
 
-            printf(" %04X:   %02X %04X    %s    label_%04X\n", instruction_pc, c_opcode.number,
+            printf("%04X:   %02X %04X    %s    label_%04X\n", instruction_pc, c_opcode.number,
                    val16, c_opcode.mnemonic, val16);
         } else {
             uint8_t lsb = buff[pc + 1];
@@ -470,7 +467,7 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
 
             val16 = ((uint16_t)msb << 8) | lsb;
 
-            printf(" %04X:   %02X %04X    %s   $%04X\n", instruction_pc, c_opcode.number, val16,
+            printf("%04X:   %02X %04X    %s   $%04X\n", instruction_pc, c_opcode.number, val16,
                    c_opcode.mnemonic, val16);
         }
         break;
@@ -478,11 +475,11 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
     case ZEROP:
         pc += 1;
         val8 = buff[pc];
-        printf(" %04X:   %02X %04X    %s    $%02X\n", instruction_pc, c_opcode.number, val8,
+        printf("%04X:   %02X %04X    %s    $%02X\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
     case IMPLI:
-        printf(" %04X:   %02X         %s         \n", instruction_pc, c_opcode.number,
+        printf("%04X:   %02X         %s         \n", instruction_pc, c_opcode.number,
                c_opcode.mnemonic);
         break;
     case INDIA:
@@ -494,7 +491,7 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
         pc += 1;
         msb   = buff[pc];
         val16 = (msb << 8) | lsb;
-        printf(" %04X:   %02X %04X    %s   $%02X,X\n", instruction_pc, c_opcode.number, val16,
+        printf("%04X:   %02X %04X    %s   $%02X,X\n", instruction_pc, c_opcode.number, val16,
                c_opcode.mnemonic, val16);
         break;
         /* abs Y */
@@ -504,21 +501,21 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
         pc += 1;
         msb   = buff[pc];
         val16 = (msb << 8) | lsb;
-        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", instruction_pc, c_opcode.number, val16,
+        printf("%04X:   %02X %04X    %s   $%02X,Y\n", instruction_pc, c_opcode.number, val16,
                c_opcode.mnemonic, val16);
         break;
         /* zero page index X */
     case ZEPIX:
         pc += 1;
         val8 = buff[pc];
-        printf(" %04X:   %02X %04X    %s   $%02X,X\n", instruction_pc, c_opcode.number, val8,
+        printf("%04X:   %02X %04X    %s   $%02X,X\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
         /* zero page index Y */
     case ZEPIY:
         pc += 1;
         val8 = buff[pc];
-        printf(" %04X:   %02X %04X    %s   $%02X,Y\n", instruction_pc, c_opcode.number, val8,
+        printf("%04X:   %02X %04X    %s   $%02X,Y\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
     case INDIN:
@@ -534,12 +531,12 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
 
         uint16_t dest = calculate_branch(pc, val8);
         insertArray(&a, dest);
-        printf(" %04X:   %02X %04X    %s    label_%04X,\n", instruction_pc, c_opcode.number, val8,
+        printf("%04X:   %02X %04X    %s    label_%04X,\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, dest);
         break;
         /* accum to the A register */
     case ACCUM:
-        printf(" %04X:   %02X         %s    A\n", instruction_pc, c_opcode.number,
+        printf("%04X:   %02X         %s    A\n", instruction_pc, c_opcode.number,
                c_opcode.mnemonic);
         break;
     }
