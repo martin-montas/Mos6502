@@ -435,7 +435,7 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
         // printf("pc: %d, array_val: %d\n", pc, a.array[label_indx]);
         if (a.array[label_indx] == pc) {
             printf("\n");
-            printf("label_%04X:\n", pc);
+            printf("L%04X:\n", pc);
         }
     }
 
@@ -459,8 +459,8 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
 
             insertArray(&a, val16);
 
-            printf("%04X:   %02X %04X    %s    label_%04X\n", instruction_pc, c_opcode.number,
-                   val16, c_opcode.mnemonic, val16);
+            printf("%04X:   %02X %04X    %s    L%04X\n", instruction_pc, c_opcode.number, val16,
+                   c_opcode.mnemonic, val16);
         } else {
             uint8_t lsb = buff[pc + 1];
             uint8_t msb = buff[pc + 2];
@@ -531,7 +531,7 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
 
         uint16_t dest = calculate_branch(pc, val8);
         insertArray(&a, dest);
-        printf("%04X:   %02X %04X    %s    label_%04X,\n", instruction_pc, c_opcode.number, val8,
+        printf("%04X:   %02X %04X    %s    L%04X,\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, dest);
         break;
         /* accum to the A register */
