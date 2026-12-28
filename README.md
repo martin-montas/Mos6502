@@ -20,4 +20,5 @@ dis65 <binary_file>
 ## TODO
 - [X]  Parse binary file 
 - [X]  Finish all instructions
-- [ ]  Add color
+- [ ]  Add different ROM mappers
+    - [ ] NROM Mapper
