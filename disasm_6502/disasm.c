@@ -47,7 +47,6 @@ void handleNES(uint8_t* buff, long file_len, FILE* src_file) {
     }
     fclose(chr_file);
     if (skip_trainer) {
-        printf("skip trainer...\n");
         pc += 512;
     }
 
