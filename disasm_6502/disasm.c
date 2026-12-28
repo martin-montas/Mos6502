@@ -102,7 +102,6 @@ void     run(const char* file_name) {
 
     /* Confims if its a nes file */
     if (strncmp(str, "NES\1A", 6)) {
-        printf("its a nes file.\n");
         handleNES(buff, file_size, file);
         fclose(file);
     } else {
