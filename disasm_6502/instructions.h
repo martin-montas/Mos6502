@@ -6,7 +6,7 @@
 #include "vector.h"
 
 /* Amount of opocde on the processor */
-#define NUMBER_OPCODES 151
+#define NUMBER_OPCODES 256
 
 /* holds array that has labels */
 extern Array a;
