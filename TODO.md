@@ -1,5 +1,53 @@
 # TODO
 
+## do as soon as possbile
+
+```
+make the dis to support these unofficial opcodes 
+.byte   $1
+.byte   $02
+
+1. $1A — Unofficial NOP
+
+$1A is an unofficial No Operation instruction.
+
+    Implied addressing mode.
+
+    1 byte.
+
+    2 CPU cycles.
+
+    Does not modify registers or flags.
+
+You can safely add it to your opcode table as NOP. 
+NESdev Wiki+1
+2. $02 — KIL/JAM
+
+This one is more interesting.
+
+$02 is an unofficial instruction that puts the CPU into a locked state.
+
+    Implied addressing mode.
+
+    1 byte.
+
+    Halts normal CPU execution.
+
+    Requires a reset to recover.
+
+It is commonly called KIL or JAM.
+
+```
+
+
+---
+
+
+
+## calculating addresses based with mirror
+For 16 KB PRG: CPU address $8000–$FFFF maps to ROM offset (address - $8000) % 0x4000.
+For 32 KB PRG: CPU address $8000–$FFFF maps to ROM offset address - $8000.
+
 ---
 
 
@@ -40,4 +88,107 @@ To make sure ca65 and ld65 can re-assemble your output back into a valid .nes fi
 • nes.cfg (Linker Configuration): Write a matching ld65 memory map that places HEADER at offset 0, CODE starting at $8000 or $C000, VECTORS locked at $FFFA, and CHARS at the end.
 • Rebuild commands: Run ca65 disasm.s -o disasm.o followed by ld65 disasm.o -C nes.cfg -o rebuilt.nes, then verify that rebuilt.nes matches the original file byte-for-byte.
 Would you like a working starter script in Python that parses an NROM .nes header, extracts CHR, and disassembles PRG into a ca65-ready .s file?
+
+
+## **mappers**
+--- 
+
+
+```
+1. The minimum mappers to prioritize
+
+I'd prioritize these five:
+
+Mapper Name Priority What you'll learn
+
+0 NROM Essential Basic ROM mapping
+
+2 UxROM High Switchable PRG banks
+
+3 CNROM High Switchable CHR banks
+
+1 MMC1 High Serial registers and banking modes
+
+4 MMC3 High Advanced banking and IRQs
+```
+
+Mapper 0 is the starting point. You should be comfortable with its memory mapping before moving forward.
+2. What to implement for each mapper
+
+I would approach each mapper as a separate learning exercise.
+Stage 1
+
+Mapper 0 — NROM
+Мапперы на Famicom, NES, Денди: откуда взялись и зачем нужны (часть 2-2)
+
+Learn:
+
+    16 KB and 32 KB PRG ROM configurations.
+
+    PRG ROM mirroring.
+
+    CHR ROM and CHR RAM.
+
+    CPU and PPU address mapping.
+
+Goal: Load and correctly map a basic NROM game.
+Stage 2
+
+Mapper 2 — UxROM
+NesCartDB - PCB - 351320
+
+Learn:
+
+    16 KB switchable PRG banks.
+
+    Fixed PRG bank.
+
+    Bank selection through CPU writes.
+
+Goal: Understand how a game switches PRG ROM banks.
+Stage 3
+
+Mapper 3 — CNROM
+NesCartDB - PCB - 302041A
+
+Learn:
+
+    CHR ROM banking.
+
+    PPU pattern-table mapping.
+
+    Bank selection through CPU writes.
+
+Goal: Switch graphics banks without changing PRG ROM.
+Stage 4
+
+Mapper 1 — MMC1
+NesCartDB - PCB - NES-SNROM-06
+
+Learn:
+
+    Serial register writes.
+
+    PRG banking modes.
+
+    CHR banking modes.
+
+    Mirroring control.
+
+Goal: Implement a mapper with multiple configurable banking modes.
+Stage 5
+
+Mapper 4 — MMC3
+24. Advanced Mapper – MMC3 – nesdoug
+
+Learn:
+
+    Multiple PRG and CHR banks.
+
+    Bank selection registers.
+
+    IRQ counter and scanline interrupts.
+
+Goal: Understand more advanced cartridge hardware.
+
 

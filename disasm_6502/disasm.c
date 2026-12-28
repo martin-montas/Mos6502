@@ -4,7 +4,7 @@
 #include "disasm.h"
 #include "instructions.h"
 
-void handleNES(uint8_t* buff, long len, FILE* src_file) {
+void handleNES(uint8_t* buff, long file_len, FILE* src_file) {
     size_t   prgROM     = buff[4];
     size_t   chrROM     = buff[5];
     unsigned vrom8count = buff[5];
@@ -14,24 +14,22 @@ void handleNES(uint8_t* buff, long len, FILE* src_file) {
     size_t   prgROMtotal  = prgROM * 16384;
     size_t   chrROMtotal  = chrROM * 8192;
     size_t   totalROM     = 16 + prgROMtotal + chrROMtotal;
-    bool     skip_rom_512 = (ctrlbyte >> 4) & 1;
+    bool     skip_trainer = (ctrlbyte & 0x04);
     uint16_t pc           = 0;
     FILE*    chr_file;
 
     /* Write CHR data for later use */
     chr_file = fopen("chr.bin", "wb");
-
     if (chr_file == NULL) {
         perror("Failed to open CHR file");
-        return 1;
+        return;
     }
 
     if (fseek(src_file, 16 + prgROMtotal, SEEK_SET) != 0) {
         perror("Failed to seek to CHR data");
         fclose(chr_file);
-        return 1;
+        return;
     }
-
     unsigned char tmp_buff[4096];
     size_t        bytes_read;
     size_t        total_written = 0;
@@ -48,9 +46,13 @@ void handleNES(uint8_t* buff, long len, FILE* src_file) {
         perror("Failed to read CHR data");
     }
     fclose(chr_file);
+    if (skip_trainer) {
+        printf("skip trainer...\n");
+        pc += 512;
+    }
 
-    while (pc < len) {
-        pc = dis_start(buff, pc, prgROMtotal);
+    while (pc < prgROMtotal) {
+        pc = dis_start(buff, pc);
     }
 }
 
@@ -101,7 +103,7 @@ void     run(const char* file_name) {
 
     /* Confims if its a nes file */
     if (strncmp(str, "NES\1A", 6)) {
-        printf("its a nes file.");
+        printf("its a nes file.\n");
         handleNES(buff, file_size, file);
         fclose(file);
     } else {

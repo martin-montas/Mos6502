@@ -17,6 +17,6 @@ extern uint8_t* buff;
 void run(const char* file_name);
 
 /* disassembles single cpu instruction */
-void handleNES(uint8_t* buff, long len, FILE* src_file);
+void handleNES(uint8_t* buff, long file_len, FILE* src_file);
 
 #endif // !_6502_DISASM_H__
