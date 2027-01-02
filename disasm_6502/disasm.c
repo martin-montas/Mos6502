@@ -51,6 +51,10 @@ void handleNES(uint8_t* buff, long file_len, FILE* src_file) {
     }
 
     while (pc < prgROMtotal) {
+        pc = label_handler(buff, pc);
+    }
+
+    while (pc < prgROMtotal) {
         pc = dis_start(buff, pc);
     }
 }

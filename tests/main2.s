@@ -3,7 +3,14 @@
 ; PRG ROM: 16 KB
 ; Load address: $C000
 .segment "HEADER"
-    ; iNES header
+
+.byte $4E, $45, $53, $1A ; NES magic number
+.byte $01                ; 16 KB PRG ROM
+.byte $01                ; 8 KB CHR ROM
+.byte $00                ; Mapper 0, horizontal mirroring
+.byte $00                ; Mapper flags
+.byte $00, $00, $00, $00 ; Reserved
+.byte $00, $00, $00, $00 ; Reserved
 
 .segment "CODE"
     ; Your test program

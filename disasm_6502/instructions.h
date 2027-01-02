@@ -47,13 +47,16 @@ extern opcode_t g_opcode_table[NUMBER_OPCODES];
 /* calculate branch address */
 uint16_t calculate_branch(uint16_t pc, uint8_t offset);
 
-/* disassembles single cpu instruction */
+/* handles nes roms */
 void handle_NES(uint8_t* buff, long len);
 
+/* disassembles single cpu instruction */
 uint16_t dis_start(uint8_t* buff, uint16_t pc);
+
+/* reads a the whole binary and find instructions with labels */
+uint16_t labels_handler(uint8_t* buff, uint16_t pc);
 
 /* starts importants variables for disassemble class */
 void disassemble_init();
 
-void disassemble_exit();
 #endif // _INSTRUCTIONS_H__

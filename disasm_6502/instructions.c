@@ -6,7 +6,6 @@
 #include "vector.h"
 
 opcode_t g_opcode_table[NUMBER_OPCODES] = {
-
     /* Unofficial NOP */
     {0x1A, "NOP", IMPLI, 2, 0},
     {0x3A, "NOP", IMPLI, 2, 0},
@@ -396,6 +395,9 @@ static uint8_t instruction_size(addressing_mode_e mode) {
     return 0;
 }
 
+uint16_t labels_handler(uint8_t* buff, uint16_t pc) (
+}
+
 uint16_t dis_start(uint8_t* buff, uint16_t pc) {
     uint8_t  opcode = buff[pc];
     bool     found  = 0;
@@ -480,6 +482,7 @@ uint16_t dis_start(uint8_t* buff, uint16_t pc) {
         printf("%04X:   %02X %04X    %s    $%02X\n", instruction_pc, c_opcode.number, val8,
                c_opcode.mnemonic, val8);
         break;
+    /* implied */
     case IMPLI:
         printf("%04X:   %02X         %s         \n", instruction_pc, c_opcode.number,
                c_opcode.mnemonic);
